@@ -1,7 +1,3 @@
-"""Geliştirme: hava sütunlarına Hour ve Month eklenince 5 modelin sonucu nasıl değişiyor?
-Çalıştır:  python -m src.gelistirme --veri veri
-Çıktı: sonuclar/gelistirme_5_model.csv ve modeller/catboost_hava_saat_ay.pkl
-"""
 import argparse
 from pathlib import Path
 import joblib
