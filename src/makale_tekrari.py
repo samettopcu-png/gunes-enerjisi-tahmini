@@ -1,6 +1,3 @@
-"""Makalenin 5 modelini yalnızca hava sütunlarıyla eğitir (varsayılan ayarlar).
-Çalıştır:  python -m src.makale_tekrari --veri veri
-"""
 import argparse
 import pandas as pd
 from src.ortak import HEDEF, HAVA, veri_yukle, olc, modeller
