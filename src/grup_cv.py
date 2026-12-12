@@ -1,10 +1,3 @@
-"""Yeni konum testi (makaleye EK / bizim katkımız).
-Konuma göre gruplu 5 katlı CV (GroupKFold): her katta bazı konumlar tamamen test tarafında kalır,
-yani model o konumu eğitimde HİÇ görmez. 5 model, iki girdi kümesi.
-Veri: train + test birleştirilir (21.045 satır), çünkü bölme konuma göre yapılıyor.
-Çalıştır:  python -m src.grup_cv --veri veri
-Çıktı: sonuclar/grup_cv_ozet.csv, sonuclar/grup_cv_kat_detay.csv, sonuclar/grup_cv_konum_hata.csv
-"""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -47,7 +40,7 @@ def main(veri):
                          r2_score(y, tahmin),
                          float(np.sqrt(mean_squared_error(y, tahmin))),
                          mean_absolute_error(y, tahmin)])
-            # konum bazlı hata (adım 5 için de kullanılacak): her konum kendi katında hiç görülmedi
+            
             for k in grup.unique():
                 i = (grup == k).values
                 konum_hata.append([ad, kume_ad, k, int(i.sum()), r2_score(y[i], tahmin[i]),
