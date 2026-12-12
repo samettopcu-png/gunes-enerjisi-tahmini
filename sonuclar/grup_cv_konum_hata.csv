@@ -1,0 +1,121 @@
+Model,Özellikler,Konum,Satir,R2,RMSE,MAE
+GB,Yalnız hava,Peterson,2640,0.351,5.464,4.506
+GB,Yalnız hava,JDMT,1779,0.116,7.029,5.972
+GB,Yalnız hava,Hill Weber,2384,0.293,5.733,4.298
+GB,Yalnız hava,USAFA,2573,0.192,5.244,3.978
+GB,Yalnız hava,Camp Murray,1113,0.509,4.82,3.457
+GB,Yalnız hava,Travis,2746,0.544,4.505,3.531
+GB,Yalnız hava,Kahului,941,0.185,6.501,5.349
+GB,Yalnız hava,Grissom,1487,0.426,5.124,3.848
+GB,Yalnız hava,March AFB,2204,0.158,4.693,3.602
+GB,Yalnız hava,Offutt,881,0.427,6.135,4.975
+GB,Yalnız hava,Malmstrom,1517,0.404,5.458,4.236
+GB,Yalnız hava,MNANG,780,0.547,5.188,4.087
+XGBoost,Yalnız hava,Peterson,2640,0.253,5.86,4.714
+XGBoost,Yalnız hava,JDMT,1779,0.112,7.045,5.981
+XGBoost,Yalnız hava,Hill Weber,2384,0.16,6.248,4.653
+XGBoost,Yalnız hava,USAFA,2573,0.092,5.559,4.275
+XGBoost,Yalnız hava,Camp Murray,1113,0.481,4.955,3.492
+XGBoost,Yalnız hava,Travis,2746,0.421,5.075,3.974
+XGBoost,Yalnız hava,Kahului,941,0.113,6.78,5.537
+XGBoost,Yalnız hava,Grissom,1487,0.308,5.622,4.207
+XGBoost,Yalnız hava,March AFB,2204,0.042,5.005,3.85
+XGBoost,Yalnız hava,Offutt,881,0.378,6.389,5.068
+XGBoost,Yalnız hava,Malmstrom,1517,0.31,5.876,4.435
+XGBoost,Yalnız hava,MNANG,780,0.439,5.775,4.494
+KNN,Yalnız hava,Peterson,2640,0.201,6.064,4.871
+KNN,Yalnız hava,JDMT,1779,-0.127,7.937,6.663
+KNN,Yalnız hava,Hill Weber,2384,0.171,6.208,4.669
+KNN,Yalnız hava,USAFA,2573,0.011,5.803,4.406
+KNN,Yalnız hava,Camp Murray,1113,0.431,5.187,3.788
+KNN,Yalnız hava,Travis,2746,0.442,4.982,3.871
+KNN,Yalnız hava,Kahului,941,0.071,6.94,5.585
+KNN,Yalnız hava,Grissom,1487,0.218,5.977,4.458
+KNN,Yalnız hava,March AFB,2204,-0.324,5.884,4.587
+KNN,Yalnız hava,Offutt,881,0.322,6.671,5.318
+KNN,Yalnız hava,Malmstrom,1517,0.353,5.69,4.368
+KNN,Yalnız hava,MNANG,780,0.487,5.521,4.238
+LightGBM,Yalnız hava,Peterson,2640,0.199,6.069,4.866
+LightGBM,Yalnız hava,JDMT,1779,0.14,6.933,5.96
+LightGBM,Yalnız hava,Hill Weber,2384,0.298,5.71,4.206
+LightGBM,Yalnız hava,USAFA,2573,0.122,5.469,4.162
+LightGBM,Yalnız hava,Camp Murray,1113,0.509,4.818,3.405
+LightGBM,Yalnız hava,Travis,2746,0.528,4.584,3.585
+LightGBM,Yalnız hava,Kahului,941,0.158,6.609,5.422
+LightGBM,Yalnız hava,Grissom,1487,0.387,5.294,3.896
+LightGBM,Yalnız hava,March AFB,2204,0.011,5.086,3.932
+LightGBM,Yalnız hava,Offutt,881,0.413,6.206,4.98
+LightGBM,Yalnız hava,Malmstrom,1517,0.401,5.475,4.156
+LightGBM,Yalnız hava,MNANG,780,0.493,5.488,4.327
+CatBoost,Yalnız hava,Peterson,2640,0.277,5.766,4.652
+CatBoost,Yalnız hava,JDMT,1779,0.176,6.789,5.824
+CatBoost,Yalnız hava,Hill Weber,2384,0.278,5.791,4.285
+CatBoost,Yalnız hava,USAFA,2573,0.122,5.469,4.143
+CatBoost,Yalnız hava,Camp Murray,1113,0.503,4.848,3.406
+CatBoost,Yalnız hava,Travis,2746,0.486,4.783,3.716
+CatBoost,Yalnız hava,Kahului,941,0.206,6.415,5.27
+CatBoost,Yalnız hava,Grissom,1487,0.356,5.424,4.063
+CatBoost,Yalnız hava,March AFB,2204,-0.061,5.269,4.111
+CatBoost,Yalnız hava,Offutt,881,0.427,6.136,4.891
+CatBoost,Yalnız hava,Malmstrom,1517,0.398,5.488,4.165
+CatBoost,Yalnız hava,MNANG,780,0.48,5.557,4.332
+GB,Hava + Saat + Ay,Peterson,2640,0.439,5.08,4.012
+GB,Hava + Saat + Ay,JDMT,1779,0.008,7.446,6.498
+GB,Hava + Saat + Ay,Hill Weber,2384,0.457,5.023,3.877
+GB,Hava + Saat + Ay,USAFA,2573,0.205,5.203,3.892
+GB,Hava + Saat + Ay,Camp Murray,1113,0.559,4.566,3.345
+GB,Hava + Saat + Ay,Travis,2746,0.673,3.815,2.955
+GB,Hava + Saat + Ay,Kahului,941,0.241,6.272,5.371
+GB,Hava + Saat + Ay,Grissom,1487,0.492,4.82,3.544
+GB,Hava + Saat + Ay,March AFB,2204,0.515,3.561,2.47
+GB,Hava + Saat + Ay,Offutt,881,0.519,5.622,4.579
+GB,Hava + Saat + Ay,Malmstrom,1517,0.562,4.679,3.695
+GB,Hava + Saat + Ay,MNANG,780,0.594,4.913,3.798
+XGBoost,Hava + Saat + Ay,Peterson,2640,0.338,5.518,4.337
+XGBoost,Hava + Saat + Ay,JDMT,1779,-0.337,8.646,7.482
+XGBoost,Hava + Saat + Ay,Hill Weber,2384,0.455,5.032,3.718
+XGBoost,Hava + Saat + Ay,USAFA,2573,0.05,5.686,4.26
+XGBoost,Hava + Saat + Ay,Camp Murray,1113,0.501,4.857,3.398
+XGBoost,Hava + Saat + Ay,Travis,2746,0.591,4.267,3.269
+XGBoost,Hava + Saat + Ay,Kahului,941,0.144,6.663,5.654
+XGBoost,Hava + Saat + Ay,Grissom,1487,0.394,5.262,3.801
+XGBoost,Hava + Saat + Ay,March AFB,2204,0.442,3.82,2.768
+XGBoost,Hava + Saat + Ay,Offutt,881,0.5,5.731,4.383
+XGBoost,Hava + Saat + Ay,Malmstrom,1517,0.561,4.687,3.358
+XGBoost,Hava + Saat + Ay,MNANG,780,0.524,5.318,4.111
+KNN,Hava + Saat + Ay,Peterson,2640,0.208,6.036,4.803
+KNN,Hava + Saat + Ay,JDMT,1779,-0.306,8.544,7.29
+KNN,Hava + Saat + Ay,Hill Weber,2384,0.33,5.581,4.164
+KNN,Hava + Saat + Ay,USAFA,2573,0.019,5.779,4.288
+KNN,Hava + Saat + Ay,Camp Murray,1113,0.443,5.131,3.555
+KNN,Hava + Saat + Ay,Travis,2746,0.593,4.255,3.208
+KNN,Hava + Saat + Ay,Kahului,941,0.175,6.541,5.294
+KNN,Hava + Saat + Ay,Grissom,1487,0.32,5.577,4.047
+KNN,Hava + Saat + Ay,March AFB,2204,0.388,3.999,2.877
+KNN,Hava + Saat + Ay,Offutt,881,0.467,5.914,4.606
+KNN,Hava + Saat + Ay,Malmstrom,1517,0.51,4.951,3.425
+KNN,Hava + Saat + Ay,MNANG,780,0.529,5.292,3.978
+LightGBM,Hava + Saat + Ay,Peterson,2640,0.423,5.152,3.98
+LightGBM,Hava + Saat + Ay,JDMT,1779,-0.048,7.655,6.66
+LightGBM,Hava + Saat + Ay,Hill Weber,2384,0.507,4.789,3.554
+LightGBM,Hava + Saat + Ay,USAFA,2573,0.162,5.342,3.994
+LightGBM,Hava + Saat + Ay,Camp Murray,1113,0.562,4.554,3.123
+LightGBM,Hava + Saat + Ay,Travis,2746,0.679,3.781,2.869
+LightGBM,Hava + Saat + Ay,Kahului,941,0.216,6.377,5.537
+LightGBM,Hava + Saat + Ay,Grissom,1487,0.48,4.876,3.498
+LightGBM,Hava + Saat + Ay,March AFB,2204,0.497,3.628,2.56
+LightGBM,Hava + Saat + Ay,Offutt,881,0.532,5.547,4.412
+LightGBM,Hava + Saat + Ay,Malmstrom,1517,0.593,4.512,3.177
+LightGBM,Hava + Saat + Ay,MNANG,780,0.574,5.03,3.865
+CatBoost,Hava + Saat + Ay,Peterson,2640,0.409,5.216,3.986
+CatBoost,Hava + Saat + Ay,JDMT,1779,-0.094,7.821,6.822
+CatBoost,Hava + Saat + Ay,Hill Weber,2384,0.516,4.74,3.491
+CatBoost,Hava + Saat + Ay,USAFA,2573,0.104,5.523,4.146
+CatBoost,Hava + Saat + Ay,Camp Murray,1113,0.55,4.615,3.193
+CatBoost,Hava + Saat + Ay,Travis,2746,0.653,3.931,3.036
+CatBoost,Hava + Saat + Ay,Kahului,941,0.25,6.234,5.335
+CatBoost,Hava + Saat + Ay,Grissom,1487,0.441,5.054,3.727
+CatBoost,Hava + Saat + Ay,March AFB,2204,0.483,3.676,2.644
+CatBoost,Hava + Saat + Ay,Offutt,881,0.533,5.539,4.345
+CatBoost,Hava + Saat + Ay,Malmstrom,1517,0.584,4.563,3.248
+CatBoost,Hava + Saat + Ay,MNANG,780,0.541,5.222,4.065

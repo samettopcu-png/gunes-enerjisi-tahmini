@@ -1,0 +1,11 @@
+Model,Özellikler,R2_test,RMSE_test,MAE_test
+GB,Düz Hour+Month,0.625,4.367,3.208
+XGBoost,Düz Hour+Month,0.639,4.287,2.979
+KNN,Düz Hour+Month,0.572,4.668,3.215
+LightGBM,Düz Hour+Month,0.653,4.201,2.956
+CatBoost,Düz Hour+Month,0.662,4.151,2.899
+GB,Döngüsel sin/cos,0.627,4.357,3.186
+XGBoost,Döngüsel sin/cos,0.641,4.274,2.956
+KNN,Döngüsel sin/cos,0.565,4.708,3.237
+LightGBM,Döngüsel sin/cos,0.656,4.185,2.92
+CatBoost,Döngüsel sin/cos,0.664,4.138,2.886

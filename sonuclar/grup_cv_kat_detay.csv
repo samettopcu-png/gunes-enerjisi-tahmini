@@ -1,0 +1,51 @@
+Model,Özellikler,Kat,R2,RMSE,MAE
+GB,Yalnız hava,1,0.444,5.307,4.184
+GB,Yalnız hava,2,0.434,5.265,4.176
+GB,Yalnız hava,3,0.341,5.201,3.93
+GB,Yalnız hava,4,0.4,5.628,4.274
+GB,Yalnız hava,5,0.242,5.853,4.661
+XGBoost,Yalnız hava,1,0.352,5.729,4.507
+XGBoost,Yalnız hava,2,0.351,5.636,4.376
+XGBoost,Yalnız hava,3,0.241,5.582,4.25
+XGBoost,Yalnız hava,4,0.293,6.106,4.568
+XGBoost,Yalnız hava,5,0.202,6.002,4.802
+KNN,Yalnız hava,1,0.34,5.782,4.503
+KNN,Yalnız hava,2,0.321,5.768,4.496
+KNN,Yalnız hava,3,0.161,5.867,4.425
+KNN,Yalnız hava,4,0.315,6.012,4.552
+KNN,Yalnız hava,5,-0.047,6.877,5.514
+LightGBM,Yalnız hava,1,0.426,5.391,4.233
+LightGBM,Yalnız hava,2,0.34,5.686,4.415
+LightGBM,Yalnız hava,3,0.288,5.406,4.064
+LightGBM,Yalnız hava,4,0.402,5.619,4.186
+LightGBM,Yalnız hava,5,0.208,5.982,4.838
+CatBoost,Yalnız hava,1,0.418,5.43,4.263
+CatBoost,Yalnız hava,2,0.378,5.518,4.291
+CatBoost,Yalnız hava,3,0.275,5.453,4.114
+CatBoost,Yalnız hava,4,0.39,5.675,4.238
+CatBoost,Yalnız hava,5,0.204,5.995,4.876
+GB,Hava + Saat + Ay,1,0.547,4.79,3.766
+GB,Hava + Saat + Ay,2,0.504,4.93,3.811
+GB,Hava + Saat + Ay,3,0.374,5.066,3.764
+GB,Hava + Saat + Ay,4,0.547,4.892,3.806
+GB,Hava + Saat + Ay,5,0.296,5.637,4.269
+XGBoost,Hava + Saat + Ay,1,0.479,5.14,3.975
+XGBoost,Hava + Saat + Ay,2,0.42,5.329,4.067
+XGBoost,Hava + Saat + Ay,3,0.254,5.535,4.092
+XGBoost,Hava + Saat + Ay,4,0.545,4.901,3.578
+XGBoost,Hava + Saat + Ay,5,0.082,6.439,4.873
+KNN,Hava + Saat + Ay,1,0.478,5.142,3.907
+KNN,Hava + Saat + Ay,2,0.336,5.701,4.354
+KNN,Hava + Saat + Ay,3,0.207,5.706,4.2
+KNN,Hava + Saat + Ay,4,0.459,5.345,3.877
+KNN,Hava + Saat + Ay,5,0.082,6.439,4.848
+LightGBM,Hava + Saat + Ay,1,0.548,4.786,3.716
+LightGBM,Hava + Saat + Ay,2,0.491,4.99,3.75
+LightGBM,Hava + Saat + Ay,3,0.347,5.176,3.812
+LightGBM,Hava + Saat + Ay,4,0.584,4.683,3.407
+LightGBM,Hava + Saat + Ay,5,0.259,5.784,4.391
+CatBoost,Hava + Saat + Ay,1,0.542,4.818,3.762
+CatBoost,Hava + Saat + Ay,2,0.474,5.076,3.805
+CatBoost,Hava + Saat + Ay,3,0.301,5.356,3.992
+CatBoost,Hava + Saat + Ay,4,0.586,4.672,3.396
+CatBoost,Hava + Saat + Ay,5,0.23,5.899,4.51

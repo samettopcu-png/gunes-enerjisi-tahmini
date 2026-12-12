@@ -1,0 +1,11 @@
+Model,Özellikler,R2_ort,R2_std,RMSE_ort,MAE_ort,seed_sayisi
+CatBoost,Döngüsel sin/cos,0.6641,0.0006,4.1362,2.8794,5
+CatBoost,Düz Hour+Month,0.6622,0.0006,4.1479,2.8966,5
+GB,Döngüsel sin/cos,0.6272,0.0,4.3572,3.1862,5
+GB,Düz Hour+Month,0.6255,0.0,4.3674,3.2078,5
+KNN,Döngüsel sin/cos,0.5648,,4.7077,3.2372,1
+KNN,Düz Hour+Month,0.5722,,4.6677,3.2148,1
+LightGBM,Döngüsel sin/cos,0.6561,0.0,4.1852,2.9202,5
+LightGBM,Düz Hour+Month,0.6534,0.0,4.2013,2.9562,5
+XGBoost,Döngüsel sin/cos,0.6413,0.0,4.2741,2.9558,5
+XGBoost,Düz Hour+Month,0.6391,0.0,4.2872,2.9786,5
