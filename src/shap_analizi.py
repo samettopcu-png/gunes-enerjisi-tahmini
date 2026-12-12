@@ -1,12 +1,7 @@
-"""SHAP analizi (makaleye EK / bizim katkımız).
-CatBoost + Hava + Saat + Ay (varsayılan ayar) modelinde hangi girdi tahmine ne kadar katkı veriyor?
-Çalıştır:  python -m src.shap_analizi --veri veri
-Çıktı: sonuclar/shap_beeswarm.png, sonuclar/shap_bar.png, sonuclar/shap_onem.csv
-"""
 import argparse
 from pathlib import Path
 import matplotlib
-matplotlib.use('Agg')  # ekranda pencere açmadan dosyaya kaydet
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -19,23 +14,19 @@ def main(veri):
     train, test = veri_yukle(veri)
     kol = HAVA + EK
 
-    # Aynı model: ortak.py'deki varsayılan CatBoost, Hava+Saat+Ay
+    
     model = modeller()['CatBoost']
     model.fit(train[kol], train[HEDEF])
     r2, rmse, mae = olc(model, test[kol], test[HEDEF])
     print(f'Kontrol: test R2={r2:.3f} RMSE={rmse:.3f} MAE={mae:.3f} (beklenen R2 ~0.662)')
 
-    # SHAP değerleri TEST seti üzerinde (modelin görmediği veri)
     X = test[kol]
     sv = shap.TreeExplainer(model)(X)
 
-    # Önem tablosu: ortalama |SHAP| (W cinsinden, yani ortalama kaç watt etkiliyor)
     onem = pd.DataFrame({
         'Girdi': kol,
         'Ort_mutlak_SHAP_W': np.abs(sv.values).mean(axis=0),
-        # yön: girdi değeri ile SHAP değeri arasındaki korelasyon (+ ise yüksek değer gücü artırıyor)
         'Yon_korelasyon': [np.corrcoef(X[c], sv.values[:, i])[0, 1] for i, c in enumerate(kol)],
-        # makaledeki/bizim PolyPwr korelasyonu (tüm train üzerinde)
         'PolyPwr_korelasyon': [train[c].corr(train[HEDEF]) for c in kol],
     }).sort_values('Ort_mutlak_SHAP_W', ascending=False).round(3)
     print(onem.to_string(index=False))
