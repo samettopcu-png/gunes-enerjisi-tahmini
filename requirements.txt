@@ -6,3 +6,6 @@ lightgbm
 catboost
 joblib
 streamlit
+shap
+matplotlib
+ 
