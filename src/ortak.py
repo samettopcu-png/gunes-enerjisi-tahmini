@@ -1,4 +1,3 @@
-"""Ortak ayarlar ve yardımcı fonksiyonlar. Tüm scriptler buradan okur."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -13,7 +12,7 @@ from catboost import CatBoostRegressor
 
 HEDEF = 'PolyPwr'
 HAVA = ['Humidity', 'AmbientTemp', 'Wind.Speed', 'Visibility', 'Pressure', 'Cloud.Ceiling']
-EK = ['Hour', 'Month']          # geliştirme: zaman sütunları
+EK = ['Hour', 'Month']          
 SEED = 42
 
 
