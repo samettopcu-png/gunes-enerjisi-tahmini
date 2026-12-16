@@ -8,4 +8,5 @@ joblib
 streamlit
 shap
 matplotlib
+optuna
  
