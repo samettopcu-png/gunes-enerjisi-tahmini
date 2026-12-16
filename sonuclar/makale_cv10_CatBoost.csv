@@ -1,0 +1,3 @@
+Model,Ayar,CV10_R2,R2_test,RMSE_test,MAE_test,En_iyi_parametre
+CatBoost,Grid (10 kat),0.551,0.555,4.761,3.598,"{'depth': 8, 'iterations': 800, 'learning_rate': 0.03}"
+CatBoost,"Bayesian (10 kat, 15 deneme)",0.551,0.552,4.776,3.582,"{'iterations': 591, 'learning_rate': 0.09262771958636198, 'depth': 8}"
