@@ -58,21 +58,46 @@ aynı ölçütler (R², RMSE, MAE), aynı %70 / %30 bölme. Makalede olmayan her
 | GB | 0,535 | 0,625 |
 | KNN | 0,470 | 0,572 |
 
-### Yeni konum testi: konuma göre gruplu 5 katlı CV (5 katın ortalaması, bizim katkımız)
-Model, test edilen konumu eğitimde hiç görmez. Katlar arası dağılım büyüktür (std 0,06 – 0,17).
+### Yeni konum testi: konuma göre gruplu 5 katlı CV (bizim katkımız)
+Model, test edilen konumu eğitimde hiç görmez. Katlar arası dağılım büyüktür.
+Tablodaki değer: 5 katın R² ortalaması ± std (std, n'e bölünerek hesaplandı).
 | | Yalnız hava | Hava + saat + ay |
 |---|---|---|
-| GB | 0,372 | 0,454 |
-| LightGBM | 0,333 | 0,446 |
-| CatBoost | 0,333 | 0,427 |
-| XGBoost | 0,288 | 0,356 |
-| KNN | 0,218 | 0,312 |
+| GB | 0,372 ± 0,075 | 0,454 ± 0,101 |
+| LightGBM | 0,333 ± 0,079 | 0,446 ± 0,124 |
+| CatBoost | 0,333 ± 0,081 | 0,427 ± 0,138 |
+| XGBoost | 0,288 ± 0,060 | 0,356 ± 0,168 |
+| KNN | 0,218 ± 0,147 | 0,312 ± 0,151 |
 
 Rastgele bölme, yeni konumdaki performansı olduğundan iyi gösterir.
 
+**Tanımlar** (`src/grup_cv.py` başlığında da yazılı):
+- `R2_kat_ort`: her katta (o katın test konumlarında) ayrı R², 5 değerin ortalaması.
+- `R2_kat_std`: bu 5 R²'nin standart sapması, n'e bölünerek (ddof=0). `R2_kat_std_n1`: n−1'e bölünerek (ddof=1).
+  Not: `dongusel_5seed.csv` içindeki `R2_std` ise pandas varsayılanıyla n−1'e bölünür.
+- `R2_havuz`: 5 katın tüm tahminleri (21.045 satır) birleştirilip tek R². Payda tüm verinin varyansıdır, kat R²'de ise yalnız o katın varyansı;
+  bu yüzden `R2_havuz` genelde `R2_kat_ort`'tan yüksek çıkar (bizde +0,04 ile +0,06). Bu bir tanım farkıdır.
+- Ayar: varsayılan ayar (`modeller()`), random_state 42, ayarlama yok. KNN'de ölçekleyici her katta yalnız o katın eğitim kısmına uyar.
+- Veri: train + test birleşik (21.045 satır). `GroupKFold(5)`, karıştırma yok (deterministik; katlar kütüphane sürümüne göre değişebilir,
+  sürüm `grup_cv.py` çıktısında yazılıdır).
+
+**Hangi konum hangi katta test tarafında kaldı** (`sonuclar/grup_cv_kat_konum.csv`):
+| Kat | Konumlar | Satır |
+|---|---|---|
+| 1 | Kahului, Offutt, Travis | 4568 |
+| 2 | Camp Murray, MNANG, Peterson | 4533 |
+| 3 | Grissom, USAFA | 4060 |
+| 4 | Hill Weber, Malmstrom | 3901 |
+| 5 | JDMT, March AFB | 3983 |
+
+Konum başına hata: `sonuclar/konum_hata_analizi.csv` (`src/konum_hata.py`).
+
 ### Döngüsel saat/ay kodlaması (bizim katkımız)
-Ağaç modellerinde düz Hour+Month'a göre fark en fazla +0,003 R² (pratikte fark yok);
-KNN'de −0,007. Bu yüzden demo ve ana sonuçlarda düz Hour+Month kullanıldı.
+Periyotlar: Hour için 24 (`sin(2π·Hour/24)`, `cos(2π·Hour/24)`), Month için 12 (`sin(2π·Month/12)`, `cos(2π·Month/12)`).
+Veride Hour yalnız 10–15 arası (dairenin yaklaşık %21'lik yayı), yani gece yarısı dönmesi bu veride hiç kullanılmaz; Month tam yılı kapsar.
+Ağaç modellerinde düz Hour+Month'a göre fark en fazla +0,003 R² (pratikte fark yok); KNN'de −0,007.
+Bu yüzden demo ve ana sonuçlarda düz Hour+Month kullanıldı. 5 seed'de std yalnız CatBoost için anlamlıdır (0,0006);
+GB, XGBoost ve LightGBM varsayılan ayarda deterministik olduğundan std 0 çıkar.
 
 ### Ölçekleyici deneyi
 StandardScaler'ı train+test birlikte fit etmek test R²'yi en fazla 0,003 değiştirdi (ihmal edilebilir).
