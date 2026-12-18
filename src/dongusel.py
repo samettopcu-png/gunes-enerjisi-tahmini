@@ -40,7 +40,6 @@ def main(veri):
                 ham.append([ad, kume_ad, s, r2, rmse, mae])
     h = pd.DataFrame(ham, columns=['Model', 'Özellikler', 'seed', 'R2_test', 'RMSE_test', 'MAE_test'])
 
-    
     s42 = h[h.seed == SEED].drop(columns='seed').round(3)
     print('--- Seed 42 ---'); print(s42.to_string(index=False))
     s42.to_csv('sonuclar/dongusel_karsilastirma.csv', index=False)
