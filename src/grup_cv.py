@@ -43,7 +43,7 @@ def main(veri):
                 detay.append([ad, kume_ad, i, r2,
                               float(np.sqrt(mean_squared_error(y.iloc[b], p))),
                               mean_absolute_error(y.iloc[b], p)])
-            ozet.append([ad, kume_ad, np.mean(kat_r2), np.std(kat_r2),
+            ozet.append([ad, kume_ad, np.mean(kat_r2), np.std(kat_r2), np.std(kat_r2, ddof=1),
                          r2_score(y, tahmin),
                          float(np.sqrt(mean_squared_error(y, tahmin))),
                          mean_absolute_error(y, tahmin)])
@@ -55,7 +55,7 @@ def main(veri):
             print(f'{kume_ad:18s} {ad:9s} kat-ortalama R2 = {np.mean(kat_r2):.3f}')
 
     o = pd.DataFrame(ozet, columns=['Model', 'Özellikler', 'R2_kat_ort', 'R2_kat_std',
-                                     'R2_havuz', 'RMSE_havuz', 'MAE_havuz']).round(3)
+                                     'R2_kat_std_n1', 'R2_havuz', 'RMSE_havuz', 'MAE_havuz']).round(3)
     pd.DataFrame(detay, columns=['Model', 'Özellikler', 'Kat', 'R2', 'RMSE', 'MAE']).round(3) \
         .to_csv('sonuclar/grup_cv_kat_detay.csv', index=False)
     pd.DataFrame(konum_hata, columns=['Model', 'Özellikler', 'Konum', 'Satir', 'R2', 'RMSE', 'MAE']).round(3) \
