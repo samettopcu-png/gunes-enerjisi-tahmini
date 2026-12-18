@@ -6,15 +6,17 @@ from sklearn.base import clone
 from src.ortak import HEDEF, HAVA, EK, SEED, veri_yukle, olc, modeller
 
 SEEDLER = [42, 1, 2, 3, 4]
+SAAT_PERIYOT = 24
+AY_PERIYOT = 12   
 DONGU = ['Hour_sin', 'Hour_cos', 'Month_sin', 'Month_cos']
 
 
 def dongusel_ekle(df):
     df = df.copy()
-    df['Hour_sin'] = np.sin(2 * np.pi * df['Hour'] / 24)
-    df['Hour_cos'] = np.cos(2 * np.pi * df['Hour'] / 24)
-    df['Month_sin'] = np.sin(2 * np.pi * df['Month'] / 12)
-    df['Month_cos'] = np.cos(2 * np.pi * df['Month'] / 12)
+    df['Hour_sin'] = np.sin(2 * np.pi * df['Hour'] / SAAT_PERIYOT)
+    df['Hour_cos'] = np.cos(2 * np.pi * df['Hour'] / SAAT_PERIYOT)
+    df['Month_sin'] = np.sin(2 * np.pi * df['Month'] / AY_PERIYOT)
+    df['Month_cos'] = np.cos(2 * np.pi * df['Month'] / AY_PERIYOT)
     return df
 
 
@@ -25,6 +27,9 @@ def main(veri):
     Path('sonuclar').mkdir(exist_ok=True)
     train, test = veri_yukle(veri)
     train, test = dongusel_ekle(train), dongusel_ekle(test)
+    print(f'Periyotlar: Hour={SAAT_PERIYOT}, Month={AY_PERIYOT}. Veride Hour yalnız {train.Hour.min()}-{train.Hour.max()} '
+          f'(dairenin {100 * (train.Hour.max() - train.Hour.min()) / SAAT_PERIYOT:.0f}% yayı), '
+          f'Month {train.Month.min()}-{train.Month.max()} (tam yıl).')
 
     ham = []
     for kume_ad, kol in KUMELER.items():
@@ -34,7 +39,7 @@ def main(veri):
                 if 'random_state' in m.get_params():
                     m.set_params(random_state=s)
                 elif s != SEED:
-                    continue  
+                    continue 
                 m.fit(train[kol], train[HEDEF])
                 r2, rmse, mae = olc(m, test[kol], test[HEDEF])
                 ham.append([ad, kume_ad, s, r2, rmse, mae])
