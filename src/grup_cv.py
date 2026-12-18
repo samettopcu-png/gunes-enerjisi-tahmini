@@ -2,6 +2,7 @@ import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.base import clone
 from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
 from sklearn.model_selection import GroupKFold
@@ -18,9 +19,15 @@ def main(veri):
     y, grup = d[HEDEF], d['Location']
     kat_listesi = list(GroupKFold(n_splits=KAT).split(d, y, grup))
 
-    print('Katlarda test tarafında kalan konumlar:')
+    print(f'Katlarda test tarafında kalan konumlar (scikit-learn {sklearn.__version__}, GroupKFold({KAT})):')
+    kat_konum = []
     for i, (_, b) in enumerate(kat_listesi, 1):
-        print(f'  Kat {i}: {sorted(grup.iloc[b].unique())}  ({len(b)} satır)')
+        konumlar = sorted(grup.iloc[b].unique())
+        print(f'  Kat {i}: {konumlar}  ({len(b)} satır)')
+        for k in konumlar:
+            kat_konum.append([i, k, int((grup.iloc[b] == k).sum()), int(d.loc[grup == k, 'Altitude'].iloc[0]), len(b)])
+    pd.DataFrame(kat_konum, columns=['Kat', 'Konum', 'Satir', 'Rakim_m', 'Kat_toplam_satir']) \
+        .to_csv('sonuclar/grup_cv_kat_konum.csv', index=False)
 
     detay, ozet, konum_hata = [], [], []
     for kume_ad, kol in KUMELER.items():
@@ -40,7 +47,6 @@ def main(veri):
                          r2_score(y, tahmin),
                          float(np.sqrt(mean_squared_error(y, tahmin))),
                          mean_absolute_error(y, tahmin)])
-            
             for k in grup.unique():
                 i = (grup == k).values
                 konum_hata.append([ad, kume_ad, k, int(i.sum()), r2_score(y[i], tahmin[i]),
