@@ -1,0 +1,9 @@
+Sira,Girdi,Ort_mutlak_SHAP_W,Yon_korelasyon,PolyPwr_korelasyon
+1,AmbientTemp,2.532,0.948,0.581
+2,Month,1.747,-0.412,-0.011
+3,Cloud.Ceiling,1.548,0.938,0.413
+4,Pressure,1.173,0.465,0.071
+5,Hour,1.077,0.128,0.1
+6,Humidity,0.719,-0.57,-0.396
+7,Wind.Speed,0.417,0.854,0.069
+8,Visibility,0.115,0.845,0.208
