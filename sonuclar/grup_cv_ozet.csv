@@ -1,0 +1,11 @@
+Model,Özellikler,R2_kat_ort,R2_kat_std,R2_kat_std_n1,R2_havuz,RMSE_havuz,MAE_havuz
+GB,Yalnız hava,0.372,0.075,0.083,0.416,5.446,4.24
+XGBoost,Yalnız hava,0.288,0.06,0.067,0.336,5.806,4.496
+KNN,Yalnız hava,0.218,0.147,0.165,0.276,6.059,4.687
+LightGBM,Yalnız hava,0.333,0.079,0.088,0.378,5.616,4.345
+CatBoost,Yalnız hava,0.333,0.081,0.09,0.38,5.61,4.352
+GB,Hava + Saat + Ay,0.454,0.101,0.113,0.495,5.061,3.878
+XGBoost,Hava + Saat + Ay,0.356,0.168,0.187,0.408,5.483,4.114
+KNN,Hava + Saat + Ay,0.312,0.151,0.169,0.366,5.671,4.232
+LightGBM,Hava + Saat + Ay,0.446,0.124,0.138,0.489,5.089,3.812
+CatBoost,Hava + Saat + Ay,0.427,0.138,0.155,0.473,5.172,3.89
